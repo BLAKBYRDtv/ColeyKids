@@ -11,9 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=4"><link rel="stylesheet" href="theme-blue.css?v=22">
+<link rel="stylesheet" href="a11y.css?v=1">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__coley)document.documentElement.classList.remove('js')},3000);</script>
 </head>
 <body class="about">
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"><span class="logo"><img src="img/logo-baby-babay-stacked.svg?v=10" alt=""></span></div>
 <div class="announce" aria-label="Store news"><div class="announce-track"><span>Every crate ships gift-ready</span><span>Sized newborn to 5T</span><span>The Little Legends Fund is coming — music for every kid</span><span>Crates packed by hand</span><span>Every crate ships gift-ready</span><span>Sized newborn to 5T</span><span>The Little Legends Fund is coming — music for every kid</span><span>Crates packed by hand</span></div></div>
 <header class="site-header">
@@ -22,7 +24,7 @@
   <nav class="nav" aria-label="Main"><a class="nav-link" href="shop.html"><span data-text="Shop">Shop</span></a><a class="nav-link" href="gift-crates.html"><span data-text="Gift Crates">Gift Crates</span></a><a class="nav-link" href="giving-back.html"><span data-text="Give Back">Give Back</span></a><a class="nav-link active" href="about.html"><span data-text="About">About</span></a></nav>
   <div class="header-actions">
     <a class="icon-btn" href="shop.html" aria-label="Search the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-    <button class="icon-btn" type="button" data-open-bag aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bag-count">0</span></button>
+    <button class="icon-btn" type="button" data-open-bag><span class="sr-only">Open bag, items:</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bag-count">0</span></button>
   </div>
 </header>
 <div class="menu-overlay" aria-hidden="true">
@@ -31,7 +33,7 @@
   <p class="menu-foot">Raised on the classics.</p>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="page-hero">
     <span class="eyebrow" data-reveal>About</span>
     <h1 data-lines><span class="ln"><span>Our Story</span></span><span class="ln"><span><span class="outline">Starts Loud</span></span></span></h1>
@@ -79,7 +81,7 @@
     <div><h4>Baby Babay</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="giving-back.html">Little Legends Fund</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
   </div>
   <div class="wordmark wordmark-img" aria-hidden="true"><img src="img/logo-baby-babay-footer.svg?v=10" alt=""></div>
-  <div class="foot-base"><span>© 2026 Baby Babay. All rights reserved.</span><span>Music is culture. Raise them on it.</span></div>
+  <div class="foot-base"><span>© 2026 Baby Babay. All rights reserved. · <a href="accessibility.html">Accessibility</a></span><span>Music is culture. Raise them on it.</span></div>
 </footer>
 
 <div class="scrim"></div>

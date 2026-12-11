@@ -1,0 +1,61 @@
+/* Baby Babay — accessibility layer (WCAG 2.1 AA). Loads last, after theme-blue.css.
+   Brand colours stay the same. Text gets a slightly deeper shade only where the
+   standard brand colour is too light to read at that size:
+     --ink-a   #005B9B  deeper Knicks blue for small text (4.5:1 on yellow, 6.9:1 on white)
+     --orange-a #BD5B09 deeper orange for small orange text on white (4.5:1)
+   Big white headlines on orange keep the logo treatment: white letters with a blue keyline. */
+:root{
+  --ink-a:#005B9B; --orange-a:#BD5B09;
+}
+/* Yellow sections: text uses the deeper blue; blue buttons inside keep true Knicks blue */
+.hero,.split-hero,.crew,.site-footer,.menu-overlay{--ink:#005B9B;--cream:#005B9B}
+.hero .btn-ink,.split-hero .btn-ink,.crew .btn-ink,.site-footer .btn-ink,.crew-quote{background-color:#006BB6}
+
+/* Skip link (keyboard users jump straight to the content) */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink-a);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* Visible keyboard focus everywhere, on any background */
+:focus-visible{outline:3px solid var(--ink-a) !important;outline-offset:3px !important;box-shadow:0 0 0 6px #fff !important}
+.news input:focus-visible,.custom-amt input:focus-visible{outline:3px solid var(--ink-a) !important}
+
+/* Small orange / pale text sitting on yellow or white -> deep blue */
+.eyebrow[style*="red-hot"],.eyebrow{color:var(--ink-a) !important}
+.site-footer h4{color:var(--ink-a) !important}
+#donateNote{color:var(--ink-a) !important}
+.p-badge.new,.size .flag{background:var(--ink-a) !important;color:#fff !important}
+
+/* Text sitting on Knicks blue panels: small text -> white, big orange words -> yellow */
+.band .eyebrow,.fund .eyebrow,.contact-card .eyebrow,.charity .eyebrow,.preview .eyebrow,
+section[style*="background:var(--ink)"] .eyebrow{color:#fff !important}
+.fund p,.contact-card p,.charity-body p,.preview p,.preview small,.preview li span,.preview .tag,
+.size small,section[style*="background:var(--ink)"] p{color:#fff !important;opacity:1 !important}
+section[style*="background:var(--ink)"] h2 [style*="red-hot"],.tl b{color:var(--yellow) !important}
+.is-on sup{color:#fff !important;opacity:1 !important}
+
+/* Big white statements on orange: logo-style blue keyline so the letters read */
+.marquee-row:not(.outline) span{
+  text-shadow:-2px -2px 0 var(--ink-a),2px -2px 0 var(--ink-a),-2px 2px 0 var(--ink-a),2px 2px 0 var(--ink-a),0 3px 0 var(--ink-a)}
+
+/* Menu over the hero photo: soft shadow keeps it readable on light parts of the photo */
+.site-header.is-over:not(.is-scrolled) .nav-link{text-shadow:0 1px 3px rgba(0,40,80,.75),0 0 12px rgba(0,40,80,.45)}
+
+/* Motion: anything that auto-moves stops for visitors who ask for less motion */
+@media (prefers-reduced-motion:reduce){
+  .marquee-row,.announce-track{animation:none !important;transform:none !important}
+}
+
+/* Pause motion switch (footer) and pause-on-hover for the banners */
+.marquee:hover .marquee-row,.announce:hover .announce-track{animation-play-state:paused !important}
+html.motion-off .marquee-row,html.motion-off .announce-track,html.motion-off .hero-badge svg,html.motion-off .hero-logo img,html.motion-off .hl-star{animation-play-state:paused !important}
+html.motion-off .hero-progress > button::after,html.motion-off .hero-progress > button span{animation-play-state:paused !important}
+.motion-toggle{display:block;margin:18px auto 6px;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+.hero-count span{color:var(--ink-a) !important;opacity:1}
+.crew-quote small{color:#fff !important}
+/* Outlined words ("Kids.", "Every Sound.") already carry a blue keyline, which is what makes them readable */
+.hero .hero-title em,.hero h1 em{-webkit-text-stroke-width:2px}
+/* The small header logo hides while the big hero logo shows; it reappears if a keyboard user tabs to it */
+.site-header.hide-logo .logo:focus-visible{opacity:1;transform:none;pointer-events:auto}

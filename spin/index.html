@@ -303,8 +303,23 @@ html.no3d .build-3d{display:none}
   .split .ch{transition:none;transform:none;opacity:1}
 }
 </style>
+<style id="a11y">
+/* Accessibility layer (WCAG 2.1 AA) — brand colours unchanged, readability fixes only */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#005B9B;color:#fff;padding:10px 16px;border-radius:8px;font:700 14px var(--sans);text-decoration:none}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #005B9B !important;outline-offset:3px !important;box-shadow:0 0 0 6px #fff !important}
+.chips button.on{background:var(--b);border-color:var(--b);color:#fff}
+.nl button[type="submit"]{background:var(--b) !important;color:#fff !important}
+.vl-head p,.vl-head .lab{opacity:1;color:#fff}
+.strip-head h2 em{-webkit-text-stroke:1.5px var(--b)}
+/* white words on orange get the logo's blue keyline */
+.book,.line-head h2,.line-head .lab,.line-head p,.line .hintl{text-shadow:-1.5px -1.5px 0 #005B9B,1.5px -1.5px 0 #005B9B,-1.5px 1.5px 0 #005B9B,1.5px 1.5px 0 #005B9B,0 2px 0 #005B9B}
+.motion-toggle{display:block;margin:18px auto 0;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;font:600 13px var(--sans)}
+html.motion-off .marq div,html.motion-off .marq{animation-play-state:paused !important}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="loader" id="loader" aria-hidden="true"><div class="rec"></div><p>Dropping the needle</p><span class="pct"><span id="lpct">0</span>%</span></div>
 
 <header class="hd" id="hd">
@@ -313,7 +328,7 @@ html.no3d .build-3d{display:none}
   <div class="hr"><a class="pill" href="../">Classic site</a><button class="bagbtn" type="button" data-bag>Bag <i data-count>0</i></button></div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero" id="top" aria-label="Baby Babay">
     <div class="hero-in">
       <p class="kick">Music-themed gift crates · Newborn to 5T</p>
@@ -388,16 +403,17 @@ html.no3d .build-3d{display:none}
     <div><h4>Shop</h4><ul><li><a href="#spin">The Spin</a></li><li><a href="#crates">Gift crates</a></li><li><a href="#shop">À la carte</a></li><li><a href="#build">Build your own</a></li></ul></div>
     <div><h4>Baby Babay</h4><ul><li><a href="../">Classic site</a></li><li><a href="../about.html">Our story</a></li><li><a href="../giving-back.html">Little Legends Fund</a></li><li><span>hello@babybabay.com</span></li></ul></div>
   </div>
-  <p class="copy">© 2026 Baby Babay. Photos and prices are samples until launch.</p>
+  <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+  <p class="copy">© 2026 Baby Babay. Photos and prices are samples until launch. · <a href="../accessibility.html">Accessibility</a></p>
 </footer>
 
 <nav class="dock" id="dock" aria-label="Quick jump">
-  <a class="i1" href="#top" data-l="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a>
-  <a class="i2" href="#spin" data-l="The Spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/></svg></a>
-  <a class="i3" href="#crates" data-l="Crates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8h18v12H3z"/><path d="M3 12h18M3 16h18M7 8V4h10v4"/></svg></a>
-  <a class="i4" href="#shop" data-l="Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></a>
-  <a class="i5" href="#build" data-l="Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
-  <button class="i6" type="button" data-bag data-l="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0" stroke-linecap="round"/></svg><i data-count>0</i></button>
+  <a class="i1" aria-label="Home" href="#top" data-l="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a>
+  <a class="i2" aria-label="The Spin" href="#spin" data-l="The Spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/></svg></a>
+  <a class="i3" aria-label="Crates" href="#crates" data-l="Crates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8h18v12H3z"/><path d="M3 12h18M3 16h18M7 8V4h10v4"/></svg></a>
+  <a class="i4" aria-label="Shop" href="#shop" data-l="Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></a>
+  <a class="i5" aria-label="Build" href="#build" data-l="Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+  <button class="i6" type="button" data-bag data-l="Bag"><span class="sr">Bag, items:</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0" stroke-linecap="round"/></svg><i data-count>0</i></button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -590,10 +606,10 @@ $$('#vlist a').forEach(function(a){var im=new Image();im.src=a.dataset.img;im.al
 });
 
 /* ---------- 3D card wall (CSS 3D) ---------- */
-var track=$('#track'),stage=$('#stage');
+var track=$('#track'),stage=$('#stage'),wallHold=false;
 var wall=D.items.filter(function(x){return x.cat!=='Gifts'||x.id==='thecrate'}).concat(D.items.filter(function(x){return x.book}).slice(0,2));
 var cards=wall.map(function(x){
-  var c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',x.name+', $'+x.price);
+  var c=document.createElement('button');c.type='button';c.className='card';
   var inner=x.src?'<img src="'+x.src+'" alt="" loading="lazy" draggable="false">':'<div class="book" style="background:'+x.book[0]+'">'+x.book[1]+'<small>Music Legends<br>Board Book</small></div>';
   c.innerHTML='<div class="face">'+inner+'<span class="tag">'+x.cat+'</span><div class="meta"><b>'+x.name+'</b><span>$'+x.price+'</span></div></div>';
   c._id=x.id;track.appendChild(c);return c;
@@ -604,7 +620,8 @@ stage.addEventListener('pointerdown',function(e){drag=true;dsx=e.clientX;dOff=of
 stage.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-dsx;moved=Math.max(moved,Math.abs(dx));off=dOff+dx;offV=e.clientX-lastDX;lastDX=e.clientX});
 function endDrag(e){if(!drag)return;drag=false;if(moved<6){var el=document.elementFromPoint(e.clientX,e.clientY);var c=el&&el.closest('.card');if(c)D.openPanel(c._id,false);}}
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',function(){drag=false});
-stage.addEventListener('pointerenter',function(){D.cursor('Drag')});stage.addEventListener('pointerleave',function(){D.cursor('')});
+stage.addEventListener('pointerenter',function(){D.cursor('Drag');wallHold=true});stage.addEventListener('pointerleave',function(){D.cursor('');wallHold=false});
+stage.addEventListener('focusin',function(e){var i=cards.indexOf(e.target);wallHold=true;if(i>-1){var sp0=cw()*0.78;off=-i*sp0;offV=0}});stage.addEventListener('focusout',function(e){if(!stage.contains(e.relatedTarget))wallHold=false});
 stage.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('card'))D.openPanel(e.target._id,false)});
 stage.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){off-=e.deltaX;e.preventDefault()}},{passive:false});
 var stageVis=false;new IntersectionObserver(function(es){stageVis=es[0].isIntersecting}).observe(stage);
@@ -687,7 +704,7 @@ function frame(){
   /* card wall */
   if(stageVis&&cards.length){
     var w=cw(),sp=w*0.78,total=sp*cards.length,center=stage.offsetWidth/2;
-    if(!drag){ off+=offV; offV*=.94; if(!reduce&&Math.abs(offV)<.4) off-=0.35; }
+    if(!drag){ off+=offV; offV*=.94; if(!reduce&&!wallHold&&!document.documentElement.classList.contains('motion-off')&&Math.abs(offV)<.4) off-=0.35; }
     cards.forEach(function(c,i){
       var x=((i*sp+off)%total+total)%total; if(x>total/2)x-=total;
       var d=x/(sp*2.2), ad=Math.min(Math.abs(d),2.2);
@@ -1201,6 +1218,12 @@ addEventListener('resize',resizeAll);
 })();
 
 requestAnimationFrame(loop);
+</script>
+<script>
+(function(){var r=document.documentElement,K='bb-motion-off',b=document.querySelector('.motion-toggle');
+try{if(localStorage.getItem(K)==='1')r.classList.add('motion-off')}catch(e){}
+function lab(){var o=r.classList.contains('motion-off');b.textContent=o?'Play motion':'Pause motion';b.setAttribute('aria-pressed',o?'true':'false')}
+if(b){lab();b.addEventListener('click',function(){r.classList.toggle('motion-off');try{localStorage.setItem(K,r.classList.contains('motion-off')?'1':'0')}catch(e){}lab()})}})();
 </script>
 </body>
 </html>

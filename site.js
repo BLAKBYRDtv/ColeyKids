@@ -116,7 +116,14 @@
       if (countEl) countEl.textContent = ('0' + (to + 1)).slice(-2);
       cur = to; restart();
     }
-    function restart() { clearTimeout(timer); if (!reduce) timer = setTimeout(function () { go(cur + 1); }, SLIDE_MS); }
+    var heroHold = false;
+    function restart() { clearTimeout(timer); if (!reduce && !heroHold && !document.documentElement.classList.contains('motion-off')) timer = setTimeout(function () { go(cur + 1); }, SLIDE_MS); }
+    // Accessibility: the slideshow holds still while the pointer or keyboard focus is on it
+    hero.addEventListener('mouseenter', function () { heroHold = true; clearTimeout(timer); });
+    hero.addEventListener('mouseleave', function () { heroHold = false; restart(); });
+    hero.addEventListener('focusin', function () { heroHold = true; clearTimeout(timer); });
+    hero.addEventListener('focusout', function (e) { if (!hero.contains(e.relatedTarget)) { heroHold = false; restart(); } });
+    document.addEventListener('motionchange', restart);
     bars.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
     var prevB = $('[data-hero-prev]', hero), nextB = $('[data-hero-next]', hero);
     if (prevB) prevB.addEventListener('click', function () { go(cur - 1); });
@@ -513,4 +520,24 @@
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
   }
+})();
+
+/* Accessibility: "Pause motion" switch in the footer stops the slideshow and the scrolling banners */
+(function () {
+  var root = document.documentElement, KEY = 'bb-motion-off';
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('motion-off'); } catch (e) {}
+  function label(b) { var off = root.classList.contains('motion-off'); b.textContent = off ? 'Play motion' : 'Pause motion'; b.setAttribute('aria-pressed', off ? 'true' : 'false'); }
+  function init() {
+    var foot = document.querySelector('.site-footer');
+    if (!foot || foot.querySelector('.motion-toggle')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'motion-toggle'; label(b);
+    b.addEventListener('click', function () {
+      root.classList.toggle('motion-off');
+      try { localStorage.setItem(KEY, root.classList.contains('motion-off') ? '1' : '0'); } catch (e) {}
+      label(b); document.dispatchEvent(new Event('motionchange'));
+    });
+    foot.appendChild(b);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

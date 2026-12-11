@@ -212,8 +212,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sh-opts button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
 @media(min-width:700px){.sheet{align-items:center}}
 </style>
+<style id="a11y">
+/* Accessibility layer (WCAG 2.1 AA): deeper orange only where small orange text sits on white */
+.no,.tag.new,.q span,.crate-note .lab[style*="orange"]{color:#BD5B09 !important}
+:root{--mute:#6E6E6B}
+.tag.new{border-color:#BD5B09}
+.sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#006BB6;color:#fff;padding:10px 16px;font:600 14px var(--sans);text-decoration:none}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #006BB6 !important;outline-offset:3px}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 
 <div class="ann"><span class="lab">The Crate Program · N°001–004 now packing &nbsp;—&nbsp; <b>Complimentary gift wrap</b> on every order</span></div>
 
@@ -231,7 +242,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="hdr-r">
       <a class="lab hide-m" href="../index.html">Baby Babay</a>
       <a href="#shop" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
-      <button class="bag" type="button" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n">0</span></button>
+      <button class="bag" type="button"><span class="sr">Bag, items:</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n">0</span></button>
     </div>
   </div>
   <div class="cats" role="group" aria-label="Shop by category">
@@ -377,11 +388,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <div><h4 class="lab">Shop</h4><ul><li><a href="#new">New Arrivals</a></li><li><a href="#crates">The Crate Program</a></li><li><a href="#shop">Apparel</a></li><li><a href="#shop">Accessories</a></li><li><a href="#shop">Gifts</a></li></ul></div>
   <div><h4 class="lab">Learn</h4><ul><li><a href="../about.html">About</a></li><li><a href="../giving-back.html">Little Legends Fund</a></li><li><a href="../brand/">Brand</a></li><li><a href="../index.html">Baby Babay</a></li></ul></div>
-  <div><h4 class="lab">Support</h4><ul><li><a href="../about.html">Contact</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+  <div><h4 class="lab">Support</h4><ul><li><a href="../about.html">Contact</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Gift Cards</a></li><li><a href="../accessibility.html">Accessibility</a></li></ul></div>
   <div class="fb lab"><span>© 2026 Baby Babay</span><span>Music is culture. Dress them in it.</span></div>
 </footer>
 
-<div class="mm" aria-hidden="true">
+<div class="mm" aria-hidden="true" inert>
   <div class="top"><img src="../img/logo-baby-babay.svg?v=10" alt="" style="height:40px;width:auto"><button type="button" class="lab" data-mm-close>Close</button></div>
   <nav aria-label="Mobile"><a href="#new">New</a><a href="#crates">Crates</a><a href="#shop" data-go="apparel">Apparel</a><a href="#shop" data-go="accessories">Accessories</a><a href="#shop" data-go="gifts">Gifts</a><a href="../index.html">Baby Babay</a></nav>
 </div>
@@ -456,7 +467,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   bagBtn.addEventListener('click',openDrawer);
   $('[data-dr-close]').addEventListener('click',closeDrawer);
   scrim.addEventListener('click',closeDrawer);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSheet();closeDrawer()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSheet();closeDrawer();var m=document.querySelector('.mm');if(m&&m.classList.contains('open')){m.classList.remove('open');m.setAttribute('aria-hidden','true');m.inert=true}}});
   function renderBag(){
     $('.n',bagBtn).textContent=bag.length;
     var ul=$('#drList'),tot=0;ul.innerHTML='';
@@ -511,8 +522,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   // newsletter
   var f=$('[data-join]'); if(f) f.addEventListener('submit',function(e){e.preventDefault();f.hidden=true;$('[data-ok]').hidden=false;});
   // mobile menu
-  var mm=$('.mm'); function closeMM(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true')}
-  $('[data-mm-open]').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false')});
+  var mm=$('.mm'); function closeMM(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true');mm.inert=true}
+  $('[data-mm-open]').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false');mm.inert=false;var f=mm.querySelector('a,button');if(f)setTimeout(function(){f.focus()},60)});
   $('[data-mm-close]').addEventListener('click',closeMM);
   $$('.mm nav a').forEach(function(a){a.addEventListener('click',closeMM)});
 })();
