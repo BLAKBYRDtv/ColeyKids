@@ -21,7 +21,7 @@
 .bbl-name{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:420px}
 .bbl-name p{margin:0;text-align:center}
 .bbl-name small{display:block;font-size:13px;color:#44546a;font-variant-numeric:tabular-nums}
-.bbl-name strong{display:block;font:italic 400 34px/1.05 var(--font-heading);letter-spacing:-.01em}
+.bbl-name strong{display:block;font:400 26px/1.1 var(--font-display);letter-spacing:-.01em}
 .bbl .bbl-round{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,30,60,.12);font-size:20px;transition:background .2s,color .2s}
 .bbl .bbl-round:hover{background:var(--ink);color:#fff}
 .bbl-chips{display:flex;gap:8px;max-width:100%;justify-content:center;flex-wrap:wrap}
@@ -75,7 +75,7 @@
 .bbl-info{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;left:32px;right:32px;bottom:28px;gap:24px}
 .bbl-name{justify-content:flex-start;gap:14px;max-width:none}
 .bbl-name p{text-align:left;order:-1;min-width:200px}
-.bbl-name strong{font-size:44px}
+.bbl-name strong{font-size:34px}
 .bbl-chips{flex-wrap:nowrap}
 .bbl .bbl-cta{justify-self:end}
 .bbl-receipts{left:auto;right:32px;bottom:24px;top:88px;width:340px;height:auto;transform:translateX(120%)}
