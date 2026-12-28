@@ -3,23 +3,17 @@
   if (!form) return;
   const $ = (s) => form.querySelector(s);
   const btn = $('button[type=submit]'), msg = $('[data-msg]'), plate = $('[data-plate]'), plateName = $('#bbc-name');
-  const money = new Intl.NumberFormat(document.documentElement.lang, { style: 'currency', currency: form.dataset.currency, maximumFractionDigits: 0 });
   const pick = () => ({ sound: $('[name=sound]:checked'), size: $('[name=pieces]:checked') });
   const ready = () => {
     const { sound, size } = pick(), id = sound.dataset['v' + size.value];
     return plate.checked && !plate.dataset.id ? undefined : id;
   };
   const sync = () => {
-    const { sound, size } = pick(), id = ready();
-    const own = sound.dataset['p' + size.value];
-    const cents = Number(own ? own : size.dataset.price) + (plate.checked ? Number(plate.dataset.price) : 0);
-    $('[data-title]').textContent = sound.value;
-    $('[data-line]').textContent = size.dataset.name + ', ' + size.dataset.n + ' surprise items' + (plate.checked ? ' + nameplate' : '');
-    $('.bb-price').textContent = money.format(cents / 100);
+    const id = ready();
     $('[data-plate-name]').hidden = !plate.checked;
     plateName.required = plate.checked;
+    $('.bbc-sum').hidden = !id;
     btn.disabled = !id;
-    btn.textContent = id ? 'Add crate to bag' : 'Crates open at launch';
   };
   form.addEventListener('change', sync);
   sync();
