@@ -19,3 +19,10 @@ body{margin:0;font:400 16px/1.6 var(--font-body);color:var(--color-on-surface);b
 .xh nav{font-family:var(--font-display);font-weight:400;font-size:13px;gap:4px 24px}
 .w>h1,.p h1{font-family:var(--font-display);font-weight:400;word-spacing:.08em}
 .w>h1{font-size:clamp(28px,4.2vw,42px)}.p h1{font-size:clamp(24px,3.2vw,34px)}
+/* color choices */
+.pics[hidden]{display:none!important}
+.colors{border:0;padding:0;margin:0}.colors legend{padding-top:18px}
+.colors .sz{margin-bottom:0}.colors .sz span{display:inline-flex;align-items:center;gap:9px}
+.colors i,.dots i{width:18px;height:18px;border-radius:50%;border:1px solid #0B1B2B;flex:none}
+.colors input:checked+span i{border-color:#fff}
+.dots{display:flex;align-items:center;gap:6px;margin-top:8px}.dots em{font-style:normal;font-size:14px;color:var(--color-on-surface-secondary);margin-left:2px}
